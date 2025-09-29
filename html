@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Carros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .catalog-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-size: 2.8em;
+            font-weight: 700;
+        }
+
+        .car-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .car-item {
+            background-color: #fdfdfd;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .car-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .car-image-container {
+            width: 100%;
+            height: 200px; /* Altura fixa para as imagens */
+            overflow: hidden;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .car-details {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .car-item h2 {
+            font-size: 1.8em;
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .car-item p {
+            margin: 8px 0;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .car-item p strong {
+            color: #333;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+
+        .car-description {
+            font-style: italic;
+            color: #666;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .car-price {
+            text-align: right;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #28a745;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px dashed #e0e0e0;
+        }
+
+        /* Cores para os carros (texto) */
+        .color-red { color: #dc3545; }
+        .color-blue { color: #007bff; }
+        .color-white { color: #6c757d; } /* Cinza para branco no texto */
+        .color-black { color: #343a40; }
+        .color-silver { color: #6f42c1; }
+        .color-gray { color: #6c757d; }
+        .color-yellow { color: #ffc107; }
+
+        /* Media Queries para responsividade */
+        @media (max-width: 768px) {
+            .car-list {
+                grid-template-columns: 1fr;
+            }
+            .catalog-container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .car-details {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="catalog-container">
+        <h1>Catálogo de Carros Disponíveis</h1>
+
+        <ul class="car-list">
+            <li class="car-item">
+                <div class="car-image-container">
+                    <img src="https://live.dealer-asset.co/images/br1001/news/ford-brasil-noticia-mustang-gt-lancamento-lote-esgotado-260324.jpg?s=1024" alt="Foto do Ford Mustang GT 2022 Vermelho" class="car-image">
+                </div>
+                <div class="car-details">
+                    <h2>Ford Mustang GT</h2>
+                    <p><strong>Modelo:</strong> Mustang GT Premium</p>
+                    <p><strong>Ano:</strong> 2022</p>
+                    <p><strong>KM:</strong> 15.000 km</p>
+                    <p><strong>Cor:</strong> <span class="color-red">Vermelho</span></p>
+                    <p class="car-description">Um ícone de performance e design. Motor V8 potente, interior luxuoso e tecnologia de ponta para a sua melhor experiência ao dirigir.</p>
+                    <p class="car-price">R$ 380.000,00</p>
+                </div>
+            </li>
+
+            <li class="car-item">
+                <div class="car-image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlzO7R0rEf5SayDHfzgVpJcdH_w_mpxy6GDg&s" alt="Foto do Toyota Corolla Altis Premium 2023 Branco" class="car-image">
+                </div>
+                <div class="car-details">
+                    <h2>Toyota Corolla Altis Premium</h2>
+                    <p><strong>Modelo:</strong> Altis Premium Hybrid</p>
+                    <p><strong>Ano:</strong> 2023</p>
+                    <p><strong>KM:</strong> 5.000 km</p>
+                    <p><strong>Cor:</strong> <span class="color-white">Branco Perolizado</span></p>
+                    <p class="car-description">Conforto, economia e a confiabilidade Toyota. Versão híbrida, ideal para a cidade e estrada.</p>
+                    <p class="car-price">R$ 185.990,00</p>
+                </div>
+            </li>
+
+            <li class="car-item">
+                <div class="car-image-container">
+                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTExMWFhUVGBcXGBgXGBgaGRgWFRcWFxUWFRUYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGhAQGy0lHyUtLS0wKys3LS8tMi0tLS0tLS0rLS03LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSstL//AABEIAKgBLAMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAAAgMEBQYBBwj/xABJEAACAQIDBAcDCQUGBQQDAAABAgMAEQQSIQUxQVEGEyJhcYGRMqGxByNCUmJyksHRFDOCsvAVQ3PC4fFTk6LD0hYlRLMXVWP/xAAaAQEAAwEBAQAAAAAAAAAAAAAAAQIEAwUG/8QALhEAAgECBAMIAgIDAAAAAAAAAAECAxEEEiExFEFRBRNCUmFxkaEy0SKxFSOB/9oADAMBAAIRAxEAPwD2miiigCiiigCiiigOGmM7NfLYAG1zc3I32AOg4Xp80wkJG5tCSbW11NyL8qAGnIZRYbwGPIkaAf1xFJbFWLaaAG3eVAuPU0r9kXT6wIbNxJBufWhsKCAL7mzeNySR4fpQBLOQQLcQGPLNoAO+nI3uWHAEDzsCfiKbOEX+K4ObjcEH8rV1UK3JbS5Y6c7nf/W6gHmYDUmw76bTEoTYOpPiKiYaLrfnH1H0V4Aczzp+bAxsLZQO8CxoCTSVkBNgQSN4uL+lMYybIoC+0eyo7/8ASouFh6uYLvump5m9z8KAsmYDUmw76QJ0+svqKjbWbsZRvYgfn+lJxmFiVCSoGmh434UBPpkzp9ZfUU1hSUhBbeFJ+JA9LUxgMIpjDMoJNzc8qAsVa+orkkgXeQPE2quwBCiVh7AOnfa+73VEw8Zmdsx1tceo0ty1oC7jlVvZYHwN6XWdlheJuR4Efr+VWkuKJhzjeR6G9jQEqSdV0LAHvIpUcgbcQfA3qFg44So9kk772Jvx0NSIsOiMSosSLUA/RXA1dvQBRRRQBSRSqSKA6K7XBXaAKKKKAKKKKAKKKKAKKKKAKKKKA4a5XTXKAVRRRQBUfHg9W1uXu4+6pFJkaw50Azs9wY1twAB8Rvp0zLe1xe1z3AcTyqC+zATe+XuXd76cGDAUqANRvF7nuJve1AMoHkbrVygahc193MD1rj51ljLlTe4Fvz/FUqOSwAtawtYd1NTLnZdPZN+Pd+lAIxgzyqnAAsbd/wDsPWmZYxFIrHVDprrlPP8ArvrmKx0ULszsAxA0Fy3D6I3bu6qXHdLUYFVw8rd7AoPJiLe+pSb2FzSbVl+bsN7EAfH8qj4vBBVutzl1IJuCBv0rPjpOOxmhChDpmmU/y399S/8A1phh7TKP4r/lV1Sm9kyjqQW7RoVIkisugIsByPL1qrwE4jZi2lgRbje40qpg6a4KMEBzrroNPK7VHxfTjBvvJ8ba+oNXWFrPwso8RSXiReYvHNJpuHAD3X51aYQhFWMkZiL2PeTp31i8N05waG+p77G/lS8V03wch1JHfY3+NW4Ov5WRxVHzI1uLwsQUkgL3jT0G6mIZykBduAJF+A4X7qyq9KsINVYM3DrPZHebHXwtVLtnpy75o0IdGBVi1lUqdGCqFLWtfeb1Cwldu2R/AeJorxI3SbQlK58wte1rAHcDuPjU2PHtkVjbXNfT6puf+kHzrBDpPBfSdj96Aj+VjVphOl0dgvzDgXsA7xnUEH96oHE8aiWFrR3i/glYik9pI10m0NDYWIvv1Gma40P2DSjj9Rpuvm3cLi41+yaoY+kuD0Ep6ktoDIeyxN90gJUk3Ot+NX6wIdbXB1uCbG9zpru1rg1Y7XJGHnDgkcDalimolC7v69adFAdFdrgrtAFFFFAFFFFAFFFFAFFFFAFFFFAcNcrprlAKooooArhoJpDNQHS1Ns1JZqw22elcmIYwYAgKDaTFEXVeaQD6b/a3D0NWUblXKxd7f6URYZuqVTNiCLiFCLgfWkbdGu7U891ecdKelWPDWaVFB+jEOyvcSx7fDU+6rTDxJADHCCzsbszG7M3F5HO86+GunKk4bYSZjJL87ITe51VeQVTvtzPupm8pV+piY8bjpvZeZgeKKAvqi2qq2u00TZJZJQ5AbKXf2SSL6acDXrk8qorOxsqAsTyVRcn0FeTHEDESTYqXQOwVQTYLcgKD90ZBfxqc0urK6N7FFiJ2vbM34mPxpPVmwJJAO7W5NtL+F7jyNWj7JVtcxF+Wo94p1NijjI3Lhu9NKjMycpVRKnEX/rlenl6rih8gD/mFG1sIIlQfSubnnfUa8abVDahZDwaHk3p+j0tnhtp1l+XaH/cqvlUjWpZwalIwLl5SANd19WNhyFTHM3ZEO3MsNkRZi0l2ynRQWJ0HtMbk8fhScZiyTZTYeNvW2tW4w9gkS6XsvgoGp9Kdxexo0Aaytc21GtepjqjoQjhovVK8n6vkYcLBVZOtJe3sZcRlr2sbAk6a2Gp9Bc+VSpYcqqy3F14G2o0YfA+dXWFiRHVsoABF7DhfUacCNKhyQERMp1MUmU+BBUn8SivJzM32RGwe1Z4/ZkNuR1B8eJrf9COn7x5cPJGuQ3yhdB3hLaLuJy2tv11rz5YxSzGbaGxBBB4g8CO8ELV1Vfi1XqVyJfjofTGBxiSoHQ3B9QeRHOpaGvNvk629nC30zdlxykGnx9zV6RGaVIZXpsXhK6HBXa4K7XMsFFFFAFFFFAFFJzUZqAVRSL0XoBdFJzVwvQCjXBSS9Jz0A7euZqZz0ZqAWzVR9I+k+HwS3mfU+yi6u3Ky1ZyzhRcnTuBPuUE14V0xxBm2g8/7Fi2iuAA0Uq58oANiV7CsRew1tYaXNXjG++xWTtsazaO3pdprlUNh8H9PUdZPbegYezHzI36i5+j2KxAjhAVFFtBoo7hWTxPSrEMuVdnTgAWAAksLCwFhFuHKux9MsSgCrsuYAf4nqfmaSUny0Kbe5t4YFQWHmeJPfTlYNum+M/8A1sg8RKf+3UeTp5jB/wDBI8Vl/wDGihLoVbLX5SdpdXh1hB1mOv8Ahx2LepKDwJrE49MuHWPiSL+LMCfj7qRt3a8+KlEskDDKqqFCvlsCW466k6+VQ8ZjJXsTGwsQR2G3jXj5VZxlZaCLReSMALndx/Om2x6c6oXx0p9rPbiMoH5VHaQciPX31zyl0y029IJMpU8R+lRGcB94sAd2o18KiftK10YlaDUvsLgldAW1v8Ke6OYMPI8gHYjuicdd7tr/AFrWcWUt2UBJOgA769BSJMNhlhVgW0DkHjvcm2650869Ls2mlUdaW0Vf/pkxsm4d3HeWhEGIAYudx0HgOPmb1FxXSBCCgzHX2hb3A76hbXl7BXMBpYXPKs4HtvkA8AT/AJawVajqTc5bt3NUIKnFRjyNdBtGNhYkg8yunuJIqShDviR9ZGk15owl/XyrIRypwaVj9gD/AHrV9GMMovLK7pcMmRg7uystrkEhV37r304VMKU5/imxOpCGsmkQyLWpwAVaphcOLfvXt3pGPSz/ABqUhhG6FP4mdj/MF91d1gK73VjjxlHrc50OLpK5A+bIGY33SD2bcyVvf7or27ZGN62NW47j4ivGTjQoB7KgaCwCqLkbgABcm1zvNhyrTdGukRia3tA2uo1PcQBxrrUwklTV90RDERctD1FWpwVBwWJWRFdb2YXFxY94IO41LVq842C6KTmruagO0Vy9F6AavRem+trnW0A7RTXW0dbQDt6QWptpar9sbR6pLjedByHef6/OpSuB7ae1YcOueaRYxuGY6k8lXex7gKo5eljt+5w7Zf8AiYhupU96pZpD4FVrAbV6QRxSFz85iDvdtSgPAX9kfZHie+ln6TSMbk3NejSwV1dmOpiktD0uTbMze3icuvswxqgtyLSZ2PiMtR3x0X0rv/iu0noJCQPK1eZNtxzxpo7Xf61aVhEjO8V6Hqh26ALA2HIU023e/wB9eWnaj/WNIO0W5mrrCRKvFz6Hpz7YU77HxtTJ2kh5f14V5v8At7cz6muftx5n1rosOkUeIm+R6Kcend61FxLxP7Q9CRWE/bm5n1rv7W3M+tdI0rbMpKq2tUa18Jh/rMP4h+YqDN1G5Xkc8lsRr32AHrWdMrHmaejLnmB6Vogp9WcJKPlRanAMx9pUHJmufPKLVHkSxt1oP3Sx9LCmerZzbcvIf1qanRw5BZVC951J8TWmnCct2cqk4R2GFg+95kj3XNLAA40sxk7zSStq792kZ3O/M5mpmY6U4WpBaquSRMdyBPhkfeoPK/6UmCAKdFVR3ACpZGugA9T7tKCAd9z7vhasrjBO8Y6+xq7yVrNjmgHKlBSdwJ8tPU6VyOQLqAB37vU09DLn9gM5+wpb1IFhUTqtEQpqXVjGBBe9yRroCpBA+1c1ZQ4NeLE+FgPzPvpyPZ0xBYoqDiZGANvBc3vIpxpcLH+9xWY/VhXQ9xtmPvFYalfknf2NkMPreyXuEmAR1tYi2oIJuD4k+6rqCVYiEJLMAASSTrx3ny8qr9kbawTvkjVlfcrSi5J5K5ZiD3aVH27jkw5BbtOdyA2NvrMeA+PrbHKWZ2aNijlV0es9HXvF539QP0NW6msJ8mnSVcVHIhXJJHYlb3upvZlNhpfhw8xW1EleXUjlk0bVK6uSL0XpnraOtqhI9ei9NdbR1tAQuso6ymM9GagHzJXOspjNRmoB8yVlumuNAVEuAWJsWNlAVSWu19CdAN9XWOxixIXbcPeeArzLa3TUHDFZIVkEolMeci6sJGTMDcX17WUbr2BGpqbO1yLnnOLxzs7MbasfjupC7Qb7PrWkI2PJvOPiJ3nJAwvxOknwWm/7G2SfZ2lMn38NJ/kQ12WIqraTOTowe6RRjaTfVHrSxtM/Uq2botgnv1W1YGY+yrQzIzNwUZwup3edToNlzxoDAwVc7BDe0fUmKOUzTAHK5CZ7g3N2NhoBV1jKy8RThqfQzn9pc4zR/aa/UNXJ6NHFYiZYZIIihByTSdWbPrlW4IOXUWuSLC/On/8A8aY4+y2Gb7s9/wDLVuOr+b6X6I4Wn0/sz/8AaK/VNH7enI+laIfJhtLhEp8Hv8Kaf5NtqD/4znwNTx1br9IjhafT+yiGPXTQnutT/wDaZG6M/D8qcxHR3FYaZY51ELsuZRI6LcFguhLDeeF7mxq5f5P9okWeG2t8zuv5kmpXaOIW0vpDhKb3RQLtljuUeZ/2pb42exPVmw3kAkDxPCtPiui+KPVmV8CgjiEQL4hEJCsWDPm9prsRerON3GGfCvtXZ4idQhHXmYhQoGVPnLIug7K2Gm6ofaGJfjZKwlJeEqOhuw8bjgz4cLaO1yxUatci1zqdDVv/AOjdou1jrYkN86qZQL3LC3s9+tSeiG3MPswMg2tE6NqVXCTPqOIddOPE0vbHTETiRMIr2lPz2IkVVLDgiqu5O46kC3O9I1cRVlljKTfuyzhRgrySXwUMKHOyhgyroTvF+GVrAnnrSprDxpozBRlXdx5kneT31XzM0pKg6Dea+lpuWHo/7JXtu2eFOMa9X+EbewTYxQd/pUjAhZdxBPLj6VBlw6Lv17ybfCopuhDoSCNR3d4/SvPfakJSsvk2rs9xV3qaRtmX428r1Fmhgja0k5P2UAv5kXt7qh7S6QSSqFFkFhmy72PHXgvd8aqL12zTe7K5ILZF8dr4dP3eHDH60hufEXzH3imcR0mxDaBgg5IoHvNzVNXKq4rmXzMdxGId9XdmP2iT8aarhNLiiZzZFLHkoJPoKhsjVjZNJxeLyjMSWZuZ1NuZP9bqkYnByR2zoy35ggetTtlbKaXMwCnVVu98oL3CroCbmx4cDXn4ypZKK5mrDw1uW3yR7T/9wQbjIkkZ/D1o/wDqr3LrK8A6B4fqdswoRbWTTfY9VKtgdxF72I3ix1r3jNXnt3sbIkjrKOspjNRmqpYkdZR1lR81GagGr129JooQdvQTSa7QGP6b4tiVjB7IIzeJ118rHz8beeDApPAIjMsU0DyBc9wrI5zWzcO0Tz3DTWtX00lYbSSMXyth87C++7Fb27uqv/vWF2m5Dm9bMPBVI5WZ60nB5kJl6I4q3ZEcn3JFP81qhv0axib4H8rH+Umrjotsn9txUeGz9XnDnNlzWyIz+zcXva2+t3J8lmJX93jh5iRf5WNqirRhCWVy+iYTlJXseQSbPxC/3UykHiji3gctWOJ2u5Q5ka5VVKkWj7DMw135bsezysL16IvQXaak5MZE9jl0mcnMBfLZk0NtbXok6M7cT2Sr+EkN/wDrArl3cHtJff6L5peV/R5A8xclmOZmJJJsbkm5NJP3Qf4a9dOzdtL7WGV/vRwOfcao8djsRHIY58Jh1cAEq8IBsdxsDarww7m7Rab9ysqqirtMwAA+qPw09BMVHZ08L1sVxYO/B4I+EVqeiIbRcHhQe9bj0rt/j6/lOXGUupjOvdyB2nbgO0x8he9WkPRiWwMoigQ7jLox+7ELuT3WFXmJxuIjGVSkK7rQqqe8dr31WxI7klEdzftMASL/AGnOgPiauuz3HWrJJEPFJ6QTbHYNnYSPcrTt9Z7xxjvWNDmI7mYUNhoyb9Wo7gLAeA/o0yQw0Z4UP2pkJ/DGWI9KstnbEnmQSJJHkLZQ5jxPVFr2CmYw5QSdNTvIFbKVXAUdtX1epnqQxNT0+gwWCTeVVVG82Hup/GYzNZVFlXQD86rpppAzRyLkdCVZeRGnmNP96fw63r1ac4TScNjzakZRupbnJL6DidK5tXEjDxhVF3bcOZ4k21sKlYRQ0hPBB8P9ahp1uJlK4eJpJCCTlG5F1uzHRFHMm1zzNeH2tiM1Tulst/c9Xs+jlhne7Mni8PO5zOrE+G7wHCk4LFGM7zbiOXeORrTbMwD4iQRRTwNIb2Hz4Ww3kyNEAB37u+om2dkuj9XPH1chGZG0Kup3MjrdXQ8wTb3V5J6FhnjXCaYwl7KDoRdSPu6VaDComsra/UG/+I/kPWvaws3Kmjzq0cs2QRrpU6DZMjb7IPtaH8I1+FODaQXSJAO/j5nefM1FmxTt7THwFXqVYQ/JlYwlLZFiMLhovbbO3I6D8K6+ppx9v5RlijCr4BV/Cv61Rg8hQx51iqY2PhXyaY4d82SMZtCWQWdzbflGg9Bvq42U8ivGiAHPhZmW97CV5B2ie4Qw3HADvrMTyC1bWBVw6M6I8rxC5vZUBkWPrBGzXzMojVmsLdk2vrWKpUc3dmiEVFWQ/wBFNmKu2IUQlhhYnDMSDcpEsBvYWFmcL/Dzr1omsJ8mvbknm6tELJEOxmsWMmILntEm5shOupF63V65lztF65RegO3ovXKL0AGuVyigO0XrhooDIdNkWOT9qfRUgKX7y9xbvsWFvtCsAcDALNjZjHI4uI1IGReAbsklufCth8pGIKyoX/cQxiYj60ud1jU8xex/hryPEztI7SPqzG5/IDuFXUmlZESS5mwwO0sNs+eLFYaQzspdSjMuivGy30QHjWtw/wAssf08I/isin3FR8a8YKAknUbqQDr7R41Du9yFpse6j5T9nsbvHiFPHKAd+W4PaGnYXdrp41P2Z8oGzVJIxM2vCUNYezuW2m7hpqe63z4rn64+H5UpZX5qfMfrUWJufTUHT3Zz7sXHfkcyn0ZRXl3yhTHE7RkfDK869VFcwqz2tcG4UX315yJX4rVhsXpFNhWZowAWABuL3APh31enN05KUd0ROKnHKyzkMkerxSp9+N1+K0vDbR4q3pU3BfKhiQbGND+IfnV3h9rbP2p2Joxh8QfZcEAk9zgWb7rDwr0Ydq1V+STRjngab2Zk8ZOW3mlHCJikjRSFkjUqI2NlkubloydBITmJU776HS1SukHRyfCXZvnIuEqjd/iL9Dx3btb6VS3vurrWlDFx/i9Uc6alh3qhubCZOAFjYgixB5ENur1v5EsQs8GLwEvsuOsUDk46uQi26xEZHea89h2krgJiAW0AEosZVHAPf96nce0NbHWtR8n8RwmMixCEyQklHaIM4ySAg51F2jKsEJDDhvNeTUpSpu0kb4TjLVFd00w7K6ysB1ikwTHgXjOQNzJIAHhHfjVPHiCf9K2HynYqJ3xDITaR4ygZWU58iqxCsAbWzm9tbmsHA9et2ZVag09kYMbTTldblvhwzR5EF5JnWNBzLEKB7zTW1ekEmCeODBtljhdZHcGxxcyal5BfN1G9UQ6FddSdJGy8RLEBLEhaSEAooFz1jty+51w7rjSkbc6PR4lXxuF7Km7TRHTqJBfrMwsTlOtuRuO6vIqTc5uT5s3xjliorkWm2JsPhcHiXw41xBLoxtfLjVUJGoGqhYhiN/0vCqHonBJPhZoZWUYZEaaN3NjBMtgrJcew7EIy8c194qRBghiIYEYiyqrMtwLhAyoSb2CgmW/iOFT9s7NnkgWLCRPJEWzyuAQGKaRol7XRbsb8Se4VUsZN+BN1bUEcQw0N+R091cuKe2tGySOrgqwKFgd+Z0V29SxPnUBpj4VdVJpZU9CrhFu7RKJPlSDKo7/CoEmKHO9MPiid2lUsWLQSMxso9Bc0naMLw5esGr3I7QJ0tvsdN4qqXEMNzEeBNdnxLOBmYm26/fQDj4jNYcL16bisVaLBtGylzNCzAakdZCysCOBPWMR5V5SDW02D0gjWEI8QeRSpjYmwVlLZSVt2tWJ3jvuNKMI9S6EgLHI2UIGksFUkgZFUOATrbrDLbkLDvrTCSst0eQrEiDcBv5k6sfMknzq9jJqCxNzUXqOppwUIHb1yuA12gsFFYnHfKJGP3UTN3uQo9Bc/Cs7jenWMkvldYx9hRf1a/wCVCD1c6a7qxHTbbpSwgxliN8caq2vNpAez4V5/jcdJKbyuzn7bFvS+6o2epsRcujt5pEaPFM7qwtm3so47hfv7jVSmwIJG+bxaeBALDyzD4UwXpmVFb2lB8RQFhN0Ik3piEPcQV+F6qMX0cxSNYxFhzQZh5EC9Rp4pI9YnZRyViLeFjrRD0ixSbpn0+tZv5gaEik2Hisub9lkt3Rv8BrUSXCOntwun3gw/mFXUPTjFr9JG8VP+UirCL5RprWeJWHEBiAfIg0BjwF19oelKhcA+0fA/6GtSOkWBf95gVBO/IR8QVqxw3SHZNgrYNRbnGCfNlJJ9aAxQlufa8tfzpdzzHurcjFbCk3x5D3Gdf9KY/sHZLkldoMg5MYzbuubGhFg6K9OHitFiWzx7g9wWUbrMPpr7/GrbbXQ+OZeuwTKpYXyAjqnH/wDM7kPcez92qk9Fdm8Npqf+X/51qNnY3AYWFYYZLgaliQSzHexsfdwqU2ndE2urM82nzxsUdcrqbMrXBB7xbz86R133fG7X/lre7ax2AxK5ZRqBZZEsJE8G+kv2WuPA61htobOaO7IRNGNc6b1HOSP2k8dV+0a7cVVas39I59zBchlpPDyGvqT+VTIcWbWubcuHpVQuJHL31IGKvwArlOcpbloqK2Nn0bliEcskruoEkCqEF3d2E5RVJICXs3aJA0rrbdKzNHBgR2GsW62RmLsL2Z0yrma1iOOouapNigzQYuFATIUjnS28thnuwUby2SSUj7ta/ZezRgYYFlYCVnLqN7SYhxYH7iWXtHeR31QuRtqYfE9XIuFaHroWVGjQKxYFeuRosy5bZc9gNTkNrkVj9k46eWY9dip0tfM2eS6kcMoYEcrcKtNl7U/90lsSY5pjhzY2Kr1mXDSLyKMsZv8AZbnV0uIw+JPWYzDyQyKMzSIvZlRbntLwJCnUaXOgFCDI9L5WWd8zFnAgRixJJdMPEjlid5zId9Zl2J3mrXajPPIzkdqR3kblmkYsbeZNdw2xid9SCpVSd1Sodnu3C1a3Z3Rwn6NabAdGlFrilwYHB9Hi3AmtBgOgyv7QPq1eg4PYyrwq1hwgHCoBi8F8n2FHtR38Wf8AWtDs7othYSGSCMNwOUE+RNXiQ06qUJGkjtTqpSrW36Dmap8f0owkRIMwZhwS7e8aCgLoV07qwuN6byNpAigc2N2/DcAe+s/tKTET/vJJWH1TYL+FTb3UB6Fj+leEh0aUM31Y+0fUaDzNZ6f5Rtexh7r9p7H0AI99Yo4W3P3frSOpHM+n+tTYi5HzUm9em435PsO1zG7x92jD0OvvrO475P8AEKfm2SQeaH0Nx76XIymQJptnq1xnRvFx+1A9uajP/LeqbEoyGzAqeTAj40AlpaYkxFIkao7GpIbOy4g1DfWnWFNkUITG6KURXLULXOUUWooSFdDHma5RQHSxoViN2lcooQOjENzpS4xwQQxBG4jePA8KYooSPT4pnN2sTzsAT3sQO0e860nrjupuihBcbA2m0EqSIe0jBhfceanuIuD3E1tsPhTisfh8asrSqZYg6tbNF2h2bDQLppoByvXmatarDB7VeMhlZlYfSUkEeBGoqAjWbG6FYoOJeyCjLIzPdVGVg5ux3buPupfSTGRySHD4RRkdyzsP7x73JGns3F79wtoLtnZts4nFWQvNN9ktJJ52JNq9A6E9G2Rc8kZEjby28D6oHD8/ShJV7P6NHS9aTBdHVXUitNFgQOFSFjtpUElZhtnKvCp8eHtTrWXUkAd/6mqfaHS7Cw6Z855Jr791AXSpSyANSbW43rGzdL5HTNEgQEm2btHTjyrL7S2hNKfnJGbuvp5KNKWIPRMf0pwsWhkznkna9+731mNo9P5TcQxqo+s3ab03D31j3pJqbAk7R2tPN+9lZu4nT8I0qGK7m7q6HPOpAtJctTU2kbAHMbcM2nwqBm8KSagFhLi0bepB7m/UVHLLzb0H61HvXaA92N6SaKKgsNstRpsODvAPjqKKKAqcX0ZwsntYeO/MIAfUa1TYroDhG3Iy/ddvgSRRRQixUz/JxF9GSUeOU/5RVZjPk6YexLf7y/mD+VFFCtkVs/QLEDc0Z82H5VAm6JYtf7u/3WX8yKKKm5OVEOXYGJXfBJ5C/wDLemG2XMN8Mv8Ay3/SiilyLCP7Pl/4Un4G/SgbNl/4Un4G/SuUUuBa7JmP90/4SPjTybBxB3RN7h8TRRS4JUXRnEn+7Xzt+VWWG6HSn2wvlm+N67RUXJsTYeg4Y7vj+tWeH+T1DvU+poooSWOG+TqDit/G9XWC6F4WO3zCHxUH41yihBfYfAxoLIiqPsgD4U67qgJYhQOJNveaKKAo9pdMsJDcBzIw4IL6/e0FZbH/AChTPpFGsY5t2m/Qe+iipIuZ/E7XnlN5JGfuO7yXcKd6xCo0yn8Q9+o9TRRQks9lyKUKEd4sfXQ0jE4UHUEDxFv96KKAq5YSNwv3jWrN8dEFUC+gNiEuYyVtuYgE31uOOu8XoooDke0YQFupYjNckL2+sy9YSBu0zAeA3V1sdAbjKw7Ttmyg/vFdRpf6N04/RvpXKKWIucw2PiQx3DMqBexlUANoHe9zmuC5seY5XCsPtSJQgyE5FAvYXNxGGa//ADdOPZ1F9CilhcIdpxjLcEWsbCNbKcpV8hDA3YsWvwso1qollBYm+8k679TxtRRQk//Z" alt="Foto do Volkswagen T-Cross Highline 2021 Azul" class="car-image">
+                </div>
+                <div class="car-details">
+                    <h2>Volkswagen T-Cross Highline</h2>
+                    <p><strong>Modelo:</strong> 250 TSI Automático</p>
+                    <p><strong>Ano:</strong> 2021</p>
+                    <p><strong>KM:</strong> 45.000 km</p>
+                    <p><strong>Cor:</strong> <span class="color-blue">Azul Acqua</span></p>
+                    <p class="car-description">SUV compacto com excelente espaço interno, motor turbo e muitos recursos de segurança e tecnologia.</p>
+                    <p class="car-price">R$ 135.000,00</p>
+                </div>
+            </li>
+
+            <li class="car-item">
+                <div class="car-image-container">
+                    <img src="https://autobusiness.com.br/_next/image?url=https%3A%2F%2Fd20f7dynuzdeeg.cloudfront.net%2Fpdkmotors%2F3492%2Falbum-Album-de-BMW-320i-A2904-613b515ea3a58.jpg&w=828&q=100" alt="Foto da BMW 320i M Sport 2020 Preta" class="car-image">
+                </div>
+                <div class="car-details">
+                    <h2>BMW 320i M Sport</h2>
+                    <p><strong>Modelo:</strong> G20 320i M Sport</p>
+                    <p><strong>Ano:</strong> 2020</p>
+                    <p><strong>KM:</strong> 60.000 km</p>
+                    <p><strong>Cor:</strong> <span class="color-black">Preto Safira</span></p>
+                    <p class="car-description">Sedan esportivo com a performance e o luxo característicos da BMW. Pacote M Sport completo.</p>
+                    <p class="car-price">R$ 220.000,00</p>
+                </div>
+            </li>
+
+            <li class="car-item">
+                <div class="car-image-container">
+                    <img src="https://www.honda.com.br/automoveis/sites/hab/files/2020-05/civic2020_tour_3_4_frontal_a_alta_lunas_silver_metallic.jpg" alt="Foto do Honda Civic Touring 2019 Prata" class="car-image">
+                </div>
+                <div class="car-details">
+                    <h2>Honda Civic Touring</h2>
+                    <p><strong>Modelo:</strong> G10 Touring 1.5 Turbo</p>
+                    <p><strong>Ano:</strong> 2019</p>
+                    <p><strong>KM:</strong> 75.000 km</p>
+                    <p><strong>Cor:</strong> <span class="color-silver">Prata Lunar</span></p>
+                    <p class="car-description">Um clássico da Honda, com motor turbo eficiente e interior espaçoso e tecnológico. Ótimo custo-benefício.</p>
+                    <p class="car-price">R$ 115.000,00</p>
+                </div>
+            </li>
+
+            <li class="car-item">
+                <div class="car-image-container">
+                    <img src="https://carroscomcamanzi.com.br/wp-content/uploads/2023/06/Renegade-2024.jpg" alt="Foto do Jeep Renegade Trailhawk 2022 Cinza" class="car-image">
+                </div>
+                <div class="car-details">
+                    <h2>Jeep Renegade Trailhawk</h2>
+                    <p><strong>Modelo:</strong> 2.0 Diesel 4x4 Automático</p>
+                    <p><strong>Ano:</strong> 2022</p>
+                    <p><strong>KM:</strong> 20.000 km</p>
+                    <p><strong>Cor:</strong> <span class="color-gray">Cinza Granite</span></p>
+                    <p class="car-description">Ideal para aventura, com capacidade off-road, motor diesel potente e um interior robusto e confortável.</p>
+                    <p class="car-price">R$ 170.000,00</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>
